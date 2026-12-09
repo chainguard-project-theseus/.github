@@ -1,20 +1,6 @@
-# Project Theseus
- 
-Chainguard's Project Theseus is an effort to rebuild the core components
-of open source and eliminate entire classes of bugs. We're doing it one
-component at a time, in the open.
- 
-## Why
- 
-The open source software the world runs on was built for a different
-threat landscape. Finding bugs has gotten much faster than fixing them:
-AI finds bugs around the clock, and every fix still has to be written,
-reviewed, released and deployed. Many of those bugs come from the same
-few kinds of mistakes.
- 
-# Project Theseus
+# Chainguard Project Theseus
 
-Chainguard's Project Theseus is an effort to rebuild the core components
+Chainguard Project Theseus is an effort to rebuild the core components
 of open source and eliminate entire classes of bugs. We're doing it one
 component at a time, in the open.
 
@@ -52,6 +38,42 @@ designs keep their own names.
   memory allocator written in Rust, built to replace glibc malloc,
   jemalloc, tcmalloc and mimalloc. Status: experimental.
 - **[Thwart](https://github.com/chainguard-project-theseus/thwart)**: a server-side template engine for Spring web apps, built to replace runtime template engines like Thymeleaf, JSP and FreeMarker. It compiles templates to Java at build time, so template injection can't happen. Not a drop-in component: use the included Claude Code plugin for migration. Status: experimental.
+- **[cg-pcre2](https://github.com/chainguard-project-theseus/cg-pcre2)**: a
+  memory-safe rewrite of the PCRE2 regular expression library in Rust,
+  ABI-compatible with PCRE2 10.49. Status: experimental.
+
+## Try the -theseus images
+
+Chainguard ships Guarded Components in experimental `-theseus` container
+images. Each one is the standard image with every applicable Guarded
+Component swapped in. For example, `nginx-theseus` uses cg-pcre2 in
+place of PCRE2. Run them in test or staging environments.
+
+You need Custom Assembly turned on for your Chainguard organization, and
+the matching standard image: to get `nginx-theseus`, your organization
+needs `nginx`. If you don't have Custom Assembly, contact your account
+team.
+
+To turn on `-theseus` images, create a Custom Assembly overlay that sets
+`guarded_components`, then attach it to a repository. Replace
+`example.com` with your organization:
+
+```shell
+cat > guarded.yaml <<EOF
+guarded_components:
+  enabled: true
+EOF
+
+chainctl images overlays create guarded --parent example.com --file guarded.yaml
+chainctl images overlays attach --overlay guarded --parent example.com --repo nginx --all-tags
+```
+
+Chainguard then adds `nginx-theseus` to your organization. To turn on
+every `-theseus` image, attach the overlay with `--all-repos` in place
+of `--repo nginx`.
+
+For the full guide, read [Test Guarded Components with experimental
+-theseus images](TODO: edu URL once live).
 
 ## Get involved
 

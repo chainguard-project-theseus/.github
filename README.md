@@ -68,9 +68,9 @@ chainctl images overlays create guarded --parent example.com --file guarded.yaml
 chainctl images overlays attach --overlay guarded --parent example.com --repo nginx --all-tags
 ```
 
-Chainguard then adds `nginx-theseus` to your organization, usually
-within a few minutes. To turn on every `-theseus` image, attach the
-overlay with `--all-repos` in place of `--repo nginx`.
+Chainguard then adds `nginx-theseus` to your organization. It can take
+5 to 10 minutes before you can pull it. To turn on every `-theseus`
+image, attach the overlay with `--all-repos` in place of `--repo nginx`.
 
 To leave one repository out of an `--all-repos` binding, attach a
 second overlay that sets `enabled: false` to that repository. The
@@ -87,7 +87,7 @@ chainctl images overlays attach --overlay guarded-off --parent example.com --rep
 ```
 
 For the full guide, read [Test Guarded Components with experimental
--theseus images](TODO: edu URL once live).
+-theseus images](https://www.chainguard.dev/docs/chainguard/containers/guarded-components).
 
 ## Get involved
 

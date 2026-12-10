@@ -54,6 +54,9 @@ the matching standard image: to get `nginx-theseus`, your organization
 needs `nginx`. If you don't have Custom Assembly, contact your account
 team.
 
+You also need [`chainctl`](https://www.chainguard.dev/docs/platform/chainctl-usage/how-to-install-chainctl)
+0.2.424 or later. Run `chainctl update` to update it.
+
 To turn on `-theseus` images, create a Custom Assembly overlay that sets
 `guarded_components`, then attach it to a repository. Replace
 `example.com` with your organization:

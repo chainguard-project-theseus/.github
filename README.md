@@ -41,6 +41,9 @@ designs keep their own names.
 - **[cg-pcre2](https://github.com/chainguard-project-theseus/cg-pcre2)**: a
   memory-safe rewrite of the PCRE2 regular expression library in Rust,
   ABI-compatible with PCRE2 10.49. Status: experimental.
+- **[cg-libpng](https://github.com/chainguard-project-theseus/cg-libpng)**: a
+  memory-safe rewrite of the libpng PNG image library in Rust,
+  ABI-compatible with libpng 1.6.59. Status: experimental.
 
 ## Try the -theseus images
 

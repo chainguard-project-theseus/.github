@@ -12,15 +12,15 @@ AI finds bugs around the clock, and every fix still has to be written,
 reviewed, released and deployed. Many of those bugs come from the same
 few kinds of mistakes.
 
-Project Theseus rewrites core components so that entire classes of
-mistakes can't happen in them, starting with memory-safety bugs.
+Project Theseus rewrites core components to eliminate entire classes of
+mistakes, starting with memory-safety bugs.
 
 ## Guarded Components
 
 Each repository here holds a Guarded Component, a replacement for a core
-open source component, built so a whole class of bugs isn't possible in
-it. Some are rewrites we build with AI agents and others are existing
-rewrites that we adopt and harden. Both are held to the same bar:
+open source component, built to rule out a whole class of bugs. Some
+are rewrites we build with AI agents and others are existing rewrites
+that we adopt and harden. Both are held to the same bar:
 
 - **Tested against the original.** Each one is fuzzed against the
   component it replaces and tested across Chainguard's catalog of more

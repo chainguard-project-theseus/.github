@@ -1,0 +1,16 @@
+issuer: https://accounts.google.com
+
+# slack-reactor (staging): slack-reactor@staging-enforce-cd1e.iam.gserviceaccount.com
+subject_pattern: "117959345416790619431"
+
+# to be able to read pr status
+permissions:
+  pull_requests: read
+  # the PR-size GraphQL query also reads the repo's root .gitattributes blob
+  # (linguist-generated exclusions), which requires contents read
+  contents: read
+  # the PR query reads the head commit's codeowners-gate check run, which
+  # requires checks read
+  checks: read
+
+repositories: []  # Act over all of the repos in the org.
